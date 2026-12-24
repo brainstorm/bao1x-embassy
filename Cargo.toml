@@ -1,0 +1,39 @@
+[package]
+name = "bao1x-embassy"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/brainstorm/bao1x-embassy"
+description = "Embassy drivers for the Baochip-1x that bao1x-bm-hal does not have: USB device, TRNG, RRAM storage, a ring-buffered UART, SPI and pin interrupts"
+categories = ["embedded", "hardware-support", "no-std::no-alloc"]
+
+[dependencies]
+bao1x-bm-hal = { version = "0.2.1", features = ["embassy"] }
+bao1x-bm-pac = { version = "0.1.0", features = ["rt", "critical-section"] }
+critical-section = "1.2"
+embassy-futures = "0.1.2"
+embassy-sync = "0.8"
+embassy-time = "0.5.1"
+embassy-usb-driver = "0.2.2"
+embedded-hal = "1.0"
+embedded-hal-async = "1.0"
+embedded-io-async = "0.7"
+embedded-storage = "0.3.1"
+rand_chacha = { version = "0.9", default-features = false }
+riscv = { version = "0.16.1", features = ["critical-section-single-hart"] }
+sha2 = { version = "0.10", default-features = false }
+zeroize = { version = "1", default-features = false }
+
+[dev-dependencies]
+embassy-executor = { version = "0.10", features = ["executor-thread", "platform-riscv32"] }
+embassy-usb = "0.6"
+embassy-usb-logger = "0.6"
+log = "0.4"
+riscv-rt = "0.18"
+static_cell = "2.1"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+lto = "fat"
+opt-level = "s"
